@@ -306,7 +306,7 @@
       <div class="stat"><span class="num">6</span><span class="lab">技能</span></div>
       <div class="stat"><span class="num">5</span><span class="lab">场景分类</span></div>
       <div class="stat"><span class="num">6</span><span class="lab">可直接运行脚本</span></div>
-      <div class="stat"><span class="num">50</span><span class="lab">已部署文件</span></div>
+      <div class="stat"><span class="num">53</span><span class="lab">本地文件</span></div>
     </div>
     <div class="hero-links">
       <a class="hero-btn" href="https://github.com/Ninelie11/paper-skills" target="_blank" rel="noopener">
@@ -680,6 +680,7 @@ const SKILLS = [
    状态与工具函数
    ========================================================= */
 const state = { q: "", cat: "全部", view: "table", sort: "default" };
+const IS_WEB = location.protocol === "http:" || location.protocol === "https:";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -872,7 +873,9 @@ function openDrawer(id) {
         <code>./${esc(s.id)}/SKILL.md</code>
         <button data-copy="C:\\Users\\啦啦啦\\Desktop\\skill\\${esc(s.id)}">复制路径</button>
       </div>
-      <p style="margin-top:8px"><a class="link" href="./${esc(s.id)}/SKILL.md" target="_blank" rel="noopener">打开 SKILL.md 全文 →</a></p>
+      ${IS_WEB
+        ? `<p style="margin-top:8px">在线版只做功能说明；<code>${esc(s.id)}</code> 目录保存在本地工作区。</p>`
+        : `<p style="margin-top:8px"><a class="link" href="./${esc(s.id)}/SKILL.md" target="_blank" rel="noopener">打开 SKILL.md 全文 →</a></p>`}
     </div>`);
 
   $("#drBody").innerHTML = sec.join("");

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行产物（下载的论文、截图瓦片、提取结果）
+论文PDF/
+downloads/
+out/
+raw/
+extracted_images/
+failed_downloads.txt
+download_report.txt
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

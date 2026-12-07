@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文技能总表 · Paper Skill Hub</title>
+<style>
+  :root{
+    --bg:#f5f6fa;
+    --card:#ffffff;
+    --ink:#14161f;
+    --ink-2:#3c4152;
+    --muted:#7a8091;
+    --line:#e6e8f0;
+    --accent:#4f46e5;
+    --accent-soft:#eef0ff;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(20,22,31,.04),0 8px 24px rgba(20,22,31,.06);
+    --mono:ui-monospace,SFMono-Regular,"Cascadia Mono","Consolas","Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+
+  /* ===== 顶部 ===== */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(900px 380px at 12% -10%, rgba(99,102,241,.45), transparent 60%),
+      radial-gradient(700px 320px at 88% 0%, rgba(14,165,233,.35), transparent 62%),
+      linear-gradient(150deg,#12142a 0%,#191c34 55%,#141728 100%);
+    color:#fff;
+    padding:38px 0 34px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(700px 300px at 50% 0%,#000,transparent 85%);
+    pointer-events:none;
+  }
+  .wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.68)}
+  .brand .logo{
+    width:26px;height:26px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(140deg,#818cf8,#38bdf8);
+    color:#0b1020;font-weight:800;font-size:14px;letter-spacing:0;
+  }
+  .hero h1{font-size:clamp(28px,3.4vw,42px);line-height:1.2;margin:18px 0 10px;letter-spacing:-.01em}
+  .hero p.sub{margin:0;max-width:760px;color:rgba(255,255,255,.72);font-size:15px}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .stat{
+    display:flex;align-items:baseline;gap:8px;
+    padding:10px 16px;border-radius:12px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(6px);
+  }
+  .stat .num{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .lab{font-size:12.5px;color:rgba(255,255,255,.62)}
+  .hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:11px;
+    background:#fff;color:#12142a;font-size:13.5px;font-weight:600;
+    border:1px solid rgba(255,255,255,.9);transition:transform .15s,box-shadow .15s;
+  }
+  .hero-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+  .hero-btn.ghost{background:rgba(255,255,255,.09);color:#fff;border-color:rgba(255,255,255,.22);font-weight:500}
+  .hero-btn.ghost:hover{background:rgba(255,255,255,.16)}
+
+  /* ===== 工具栏 ===== */
+  .toolbar-wrap{position:sticky;top:0;z-index:30;background:rgba(245,246,250,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 0}
+  .search{position:relative;flex:1 1 260px;min-width:220px}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+  .search input{
+    width:100%;padding:11px 14px 11px 38px;
+    border:1px solid var(--line);border-radius:12px;background:#fff;
+    font-size:14px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .search input:focus{border-color:#b9bdf5;box-shadow:0 0 0 4px rgba(79,70,229,.08)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:7px 13px;border-radius:999px;font-size:13px;cursor:pointer;
+    transition:all .15s;display:inline-flex;align-items:center;gap:6px;
+  }
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
+  .chip:hover{border-color:#cfd3e6}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip.on .dot{opacity:1}
+  .tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:11px;padding:3px}
+  .seg button{
+    border:0;background:transparent;color:var(--muted);font-size:13px;
+    padding:6px 14px;border-radius:8px;cursor:pointer;transition:all .15s;
+  }
+  .seg button.on{background:var(--ink);color:#fff}
+  .selwrap{position:relative}
+  .selwrap select{
+    appearance:none;border:1px solid var(--line);background:#fff;border-radius:11px;
+    padding:9px 30px 9px 12px;font-size:13px;color:var(--ink-2);cursor:pointer;outline:none;
+  }
+  .selwrap::after{content:"⌄";position:absolute;right:12px;top:6px;color:var(--muted);pointer-events:none}
+
+  /* ===== 主体 ===== */
+  main{padding:30px 0 70px}
+  .meta-line{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:var(--muted);font-size:13px}
+  .meta-line strong{color:var(--ink);font-weight:600}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{
+    text-align:left;font-weight:600;font-size:12.5px;letter-spacing:.04em;color:var(--muted);
+    padding:14px 16px;border-bottom:1px solid var(--line);background:#fafbff;white-space:nowrap;
+  }
+  tbody td{padding:16px;border-bottom:1px solid #f0f1f7;vertical-align:top}
+  tbody tr{cursor:pointer;transition:background .12s}
+  tbody tr:hover{background:#fafbff}
+  tbody tr:last-child td{border-bottom:0}
+
+  .skill-cell{display:flex;gap:11px;align-items:flex-start;min-width:210px}
+  .icon{
+    flex:0 0 34px;width:34px;height:34px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-size:15px;
+    color:#fff;font-weight:700;
+  }
+  .skill-name{display:block;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .skill-cn{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+  .func{display:block;color:var(--ink-2);max-width:430px;font-size:13.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;max-width:250px}
+  .tag{background:#f3f4fa;color:#5b6070;border-radius:6px;padding:2px 7px;font-size:11.5px;white-space:nowrap}
+  .out{display:block;color:var(--muted);font-size:12.5px;font-family:var(--mono);max-width:230px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row-actions{display:flex;gap:6px;justify-content:flex-end}
+  .btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:6px 12px;border-radius:9px;font-size:12.5px;cursor:pointer;
+    transition:all .15s;white-space:nowrap;
+  }
+  .btn:hover{border-color:#c9cde4;background:#fbfbff}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:#22263a}
+
+  /* 卡片视图 */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);cursor:pointer;
+    display:flex;flex-direction:column;gap:12px;transition:transform .16s,box-shadow .16s,border-color .16s;
+    position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--c,#4f46e5);opacity:.85}
+  .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(20,22,31,.05),0 14px 34px rgba(20,22,31,.09);border-color:#d9dcec}
+  .card-top{display:flex;align-items:center;gap:10px}
+  .card-top .name{font-family:var(--mono);font-size:13.5px;font-weight:600;letter-spacing:-.01em;word-break:break-all}
+  .card h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.005em}
+  .card .tl{margin:0;color:var(--ink-2);font-size:13.5px}
+  .card ul{margin:0;padding-left:16px;color:var(--muted);font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+  .card ul li::marker{color:#c3c7dc}
+  .card-foot{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .card-foot .badge{font-size:11.5px}
+
+  /* ===== 流程 ===== */
+  .section-title{display:flex;align-items:baseline;gap:14px;margin:46px 0 16px;flex-wrap:wrap}
+  .section-title h2{font-size:19px;margin:0;letter-spacing:-.01em}
+  .section-title span{font-size:13px;color:var(--muted)}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+    display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow);position:relative;
+  }
+  .step .idx{font-family:var(--mono);font-size:11px;color:#a7abbf;letter-spacing:.1em}
+  .step .st{font-size:13.5px;font-weight:600}
+  .step .sd{font-size:12px;color:var(--muted)}
+  .step .who{
+    margin-top:auto;font-family:var(--mono);font-size:11px;color:var(--accent);
+    background:var(--accent-soft);border-radius:6px;padding:3px 7px;align-self:flex-start;word-break:break-all;
+  }
+
+  /* ===== GitHub ===== */
+  .gh{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .gh-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px}
+  .gh h3{margin:0 0 8px;font-size:15px}
+  .gh p{margin:0 0 12px;color:var(--muted);font-size:13px}
+  .steps-ol{margin:0;padding-left:18px;color:var(--ink-2);font-size:13px;display:flex;flex-direction:column;gap:9px}
+  .steps-ol b{font-weight:600;color:var(--ink)}
+  code{font-family:var(--mono);font-size:12.5px;background:#f3f4fa;padding:1px 5px;border-radius:5px;color:#4338ca}
+  .codebox{position:relative;background:#12141f;border-radius:12px;padding:14px 14px 12px;overflow:auto}
+  .codebox pre{margin:0;color:#d7daea;font-family:var(--mono);font-size:12px;line-height:1.75;white-space:pre}
+  .codebox .cp{
+    position:absolute;right:10px;top:10px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);color:#dfe2f0;font-size:11.5px;
+    padding:4px 10px;border-radius:7px;cursor:pointer;
+  }
+  .codebox .cp:hover{background:rgba(255,255,255,.16)}
+  .note-line{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:flex-start}
+  .lnk{color:#4f46e5;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+  .lnk:hover{color:#3730a3}
+
+  /* ===== 详情抽屉 ===== */
+  .overlay{
+    position:fixed;inset:0;background:rgba(16,18,30,.35);backdrop-filter:blur(2px);
+    opacity:0;pointer-events:none;transition:opacity .22s;z-index:60;
+  }
+  .overlay.on{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(580px,94vw);background:#fff;z-index:70;
+    transform:translateX(102%);transition:transform .28s cubic-bezier(.4,.1,.2,1);
+    display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(20,22,31,.16);
+  }
+  .drawer.on{transform:translateX(0)}
+  .dr-head{padding:22px 24px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+  .dr-head .icon{flex:0 0 40px;width:40px;height:40px;border-radius:12px;font-size:17px}
+  .dr-head h2{margin:0;font-size:18px;letter-spacing:-.01em}
+  .dr-head .p{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:3px;word-break:break-all}
+  .close{
+    margin-left:auto;border:0;background:#f4f5fa;width:30px;height:30px;border-radius:9px;
+    cursor:pointer;color:var(--muted);font-size:16px;line-height:1;flex:0 0 auto;
+  }
+  .close:hover{background:#eceefa;color:var(--ink)}
+  .dr-body{overflow:auto;padding:20px 24px 40px;display:flex;flex-direction:column;gap:20px}
+  .block h4{
+    margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:#9096a8;font-weight:600;text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;
+  }
+  .block h4::after{content:"";flex:1;height:1px;background:var(--line)}
+  .block p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .block ul,.block ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px}
+  .block li::marker{color:#b6bad0}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:13.5px}
+  .kv dt{color:var(--muted);font-size:12.5px}
+  .kv dd{margin:0;color:var(--ink-2)}
+  .chiprow{display:flex;flex-wrap:wrap;gap:6px}
+  .chiprow .tag{font-size:12px;padding:3px 9px}
+  .quote{
+    background:var(--accent-soft);border-left:3px solid #a5b4fc;border-radius:0 10px 10px 0;
+    padding:10px 12px;font-size:13px;color:#3730a3;display:flex;gap:10px;align-items:flex-start;
+  }
+  .quote button{
+    margin-left:auto;flex:0 0 auto;border:1px solid #c7cbf5;background:#fff;color:#4338ca;
+    border-radius:7px;font-size:11.5px;padding:3px 9px;cursor:pointer;
+  }
+  .cmd{margin-top:8px;background:#f7f8fd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+  .cmd code{background:transparent;padding:0;color:#3f3f6e;font-size:11.8px;line-height:1.7;word-break:break-all;flex:1}
+  .cmd button{border:0;background:#e9ebf7;color:#40406b;border-radius:7px;font-size:11px;padding:4px 9px;cursor:pointer;flex:0 0 auto}
+  .cmd button:hover{background:#dde0f2}
+  .pathbox{display:flex;gap:8px;align-items:center;background:#f7f8fd;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+  .pathbox code{flex:1;background:transparent;padding:0;color:#4a4e63;font-size:11.5px;word-break:break-all}
+  .drawer a.link{color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:2px}
+
+  /* ===== toast ===== */
+  #toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);
+    background:#14161f;color:#fff;font-size:13px;padding:10px 16px;border-radius:10px;
+    opacity:0;pointer-events:none;transition:all .22s;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.2);
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .empty{padding:50px 20px;text-align:center;color:var(--muted);font-size:14px}
+
+  @media (max-width:980px){
+    .flow{grid-template-columns:repeat(2,1fr)}
+    .gh-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .wrap{width:calc(100% - 28px)}
+    .hero{padding:28px 0 26px}
+    .tools{width:100%;margin-left:0}
+    .seg,.selwrap{flex:1}
+    .table-wrap{overflow-x:auto}
+    table{min-width:860px}
+    .flow{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo">P</span><span>Paper Skill Hub</span></div>
+    <h1>论文技能总表</h1>
+    <p class="sub">从选题调研、全文下载、图表拆解，到截图引证与投稿前审稿——6 个技能覆盖论文全流程。可搜索、可按场景筛选、一键复制命令。</p>
+    <div class="stats">
+      <div class="stat"><span class="num">6</span><span class="lab">技能</span></div>
+      <div class="stat"><span class="num">5</span><span class="lab">场景分类</span></div>
+      <div class="stat"><span class="num">6</span><span class="lab">可直接运行脚本</span></div>
+      <div class="stat"><span class="num">50</span><span class="lab">已部署文件</span></div>
+    </div>
+    <div class="hero-links">
+      <a class="hero-btn" href="https://github.com/Ninelie11/paper-skills" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub 仓库</span>
+      </a>
+      <a class="hero-btn ghost" href="https://ninelie11.github.io/paper-skills/" target="_blank" rel="noopener">
+        <span>在线总表 ↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar-wrap">
+  <div class="wrap toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.2-3.2"></path></svg>
+      <input id="q" type="search" placeholder="搜索技能名、功能或触发词，如「引用」「Figure」「下载」">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="tools">
+      <div class="seg" id="seg">
+        <button data-view="table" class="on">表格</button>
+        <button data-view="cards">卡片</button>
+      </div>
+      <div class="selwrap">
+        <select id="sort">
+          <option value="default">默认顺序</option>
+          <option value="name">按名称</option>
+          <option value="cat">按分类</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="meta-line">
+    <span>当前显示 <strong id="count">6</strong> 个技能</span>
+    <span>点击任意一行 / 卡片查看完整说明与命令</span>
+  </div>
+
+  <!-- ===== 视图：表格 ===== -->
+  <section id="view-table" class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>技能</th>
+            <th>分类</th>
+            <th>核心功能</th>
+            <th>典型触发</th>
+            <th>主要产出</th>
+            <th style="text-align:right">操作</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>没有匹配的技能，换个关键词试试。</div>
+  </section>
+
+  <!-- ===== 视图：卡片 ===== -->
+  <section id="view-cards" class="cards" hidden></section>
+
+  <!-- ===== 推荐流程 ===== -->
+  <div class="section-title">
+    <h2>一条完整链路怎么串</h2>
+    <span>选题 → 取全文 → 拆图表 → 做引证 → 投稿评估</span>
+  </div>
+  <div class="flow">
+    <div class="step">
+      <span class="idx">STEP 01</span>
+      <span class="st">定方向、摸现状</span>
+      <span class="sd">先确认这个方向有没有人做过、争议在哪</span>
+      <span class="who">doubao-academic-researcher</span>
+    </div>
+    <div class="step">
+      <span class="idx">STEP 02</span>
+      <span class="st">拿到全文 PDF</span>
+      <span class="sd">按 DOI 批量下载并按方向归档</span>
+      <span class="who">paper-downloader</span>
+    </div>
+    <div class="step">
+      <span class="idx">STEP 03</span>
+      <span class="st">拆出图表素材</span>
+      <span class="sd">Figure / Scheme / Table 分类整理，附图注</span>
+      <span class="who">pdf-image-extractor</span>
+    </div>
+    <div class="step">
+      <span class="idx">STEP 04</span>
+      <span class="st">截图并压出处</span>
+      <span class="sd">指定图/表/页截图，附 GB/T 7714、APA 引用</span>
+      <span class="who">paper-lookup-screenshot-cite</span>
+    </div>
+    <div class="step">
+      <span class="idx">STEP 05</span>
+      <span class="st">投稿前自查</span>
+      <span class="sd">审稿人视角挑硬伤，判断能不能投</span>
+      <span class="who">doubao-academic-evaluator</span>
+    </div>
+  </div>
+
+  <!-- ===== GitHub 部署 ===== -->
+  <div class="section-title">
+    <h2>GitHub 仓库</h2>
+    <span>已上线 · 可直接分享给同门</span>
+  </div>
+  <div class="gh">
+    <div class="gh-grid">
+      <div>
+        <h3>两个入口</h3>
+        <ol class="steps-ol">
+          <li><b>仓库</b>：<a class="lnk" href="https://github.com/Ninelie11/paper-skills" target="_blank" rel="noopener">github.com/Ninelie11/paper-skills</a>，README 首页直接渲染上面那张总表。</li>
+          <li><b>在线总表</b>：<a class="lnk" href="https://ninelie11.github.io/paper-skills/" target="_blank" rel="noopener">ninelie11.github.io/paper-skills</a>，就是本页的公网版，手机也能打开。</li>
+        </ol>
+        <div class="note-line">
+          <span>ⓘ</span>
+          <span>技能目录（<code>SKILL.md</code> + <code>scripts/</code>）保留在本地工作目录，改完后按右侧命令整包推送即可同步。</span>
+        </div>
+      </div>
+      <div class="codebox">
+        <button class="cp" data-copy="ghcmds">复制</button>
+        <pre id="ghcmds">Set-Location "C:\Users\啦啦啦\Desktop\skill"
+git add .
+git commit -m "update: 论文技能库"
+git push origin main</pre>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dr-head">
+    <div class="icon" id="drIcon">▣</div>
+    <div style="min-width:0">
+      <h2 id="drName">—</h2>
+      <div class="p" id="drPath">—</div>
+    </div>
+    <button class="close" id="drClose" aria-label="关闭">✕</button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<div id="toast">已复制</div>
+
+<script>
+/* =========================================================
+   数据：6 个论文相关技能
+   ========================================================= */
+const SKILLS = [
+  {
+    id: "paper-downloader",
+    cn: "论文批量下载",
+    cat: "文献获取",
+    color: "#0ea5e9",
+    icon: "⬇",
+    tagline: "按 DOI 把论文全文批量拉回本地，并按研究方向自动分目录归档。",
+    functions: [
+      "OA 模式：自动识别开放获取论文，直接下载 PDF",
+      "校园网 / 机构 IP 模式：借现有网络权限下载订阅论文",
+      "输入兼容单个 DOI、纯文本 DOI 列表、Markdown 文献整理表",
+      "按分类建子目录、编号命名，产出下载报告与失败清单"
+    ],
+    triggers: ["下载论文", "批量下载", "DOI 下载", "文献下载", "校园网下载", "订阅论文"],
+    sample: "把这 30 个 DOI 的论文批量下载下来，按电催化/熔盐电解分好类，没下到的列个清单",
+    input: ["单个 DOI：10.xxxx/xxxxx", "doi_list.txt：每行一个 DOI", "文献分类整理.md：自动提取表格里的 DOI"],
+    output: [
+      "论文PDF/01_分类/E01_作者_年份_短标题.pdf",
+      "download_report.txt（成功/失败统计）",
+      "failed_downloads.txt（需人工处理的清单）"
+    ],
+    workflow: [
+      "检测当前网络是否具备机构访问权限",
+      "识别输入类型，确定输出目录与分类结构",
+      "配置下载模式、延迟与重试次数",
+      "逐条解析 DOI：优先 OA，订阅论文走校园网 / 浏览器自动化",
+      "汇总成功与失败，生成下载报告"
+    ],
+    scripts: [
+      { label: "批量下载 + 按分类归档", cmd: 'python .\\paper-downloader\\scripts\\download_papers.py --input .\\doi_list.txt --output .\\论文PDF --auto-categorize' },
+      { label: "仅开放获取（OA）模式", cmd: 'python .\\paper-downloader\\scripts\\download_papers.py --input .\\doi_list.txt --output .\\论文PDF --mode oa-only' },
+      { label: "检测校园网访问权限", cmd: 'python .\\paper-downloader\\scripts\\check_campus_access.py' }
+    ],
+    notes: [
+      "成功率参考：OA-only 约 20–30%，校园网 60–85%，校园网 + 浏览器自动化 70–90%",
+      "默认每篇延迟 2 秒，避免触发出版商反爬",
+      "仅用于个人学习研究，不绕过付费墙做商业使用"
+    ]
+  },
+  {
+    id: "paper-capture-annotate",
+    cn: "论文整页截图与出处标注",
+    cat: "截图引用",
+    color: "#f59e0b",
+    icon: "▣",
+    tagline: "把一篇论文截成连续长图，每张图底部自动压上完整出处。",
+    functions: [
+      "题目或 DOI → 定位可在线阅读页，优先 PMC / arXiv / 出版社 HTML",
+      "按视口高度逐屏滚动截图，自动拼接成整页长图",
+      "每张图追加出处栏：作者·标题·期刊·年份·DOI·来源 URL·截图日期",
+      "付费墙只截公开摘要页并明确标注，不绕过访问控制"
+    ],
+    triggers: ["截取论文图片", "把论文截下来", "截图标注出处", "论文图文引用"],
+    sample: "帮我把这篇 DOI 的论文整篇截成图，每张图下面标好出处",
+    input: ["论文题目（可附作者 / 期刊 / 年份）", "DOI"],
+    output: [
+      "raw/tile-*.png（原始视口瓦片）",
+      "paper_full.png 或 paper_partN.png（拼接长图）",
+      "paper_full_src.png（带出处栏成品）"
+    ],
+    workflow: [
+      "解析题目或 DOI",
+      "检索元信息，选定合法在线阅读页",
+      "浏览器打开 HTML 全文，或直接打开 PDF",
+      "逐屏滚动截屏，处理懒加载与滚动失效",
+      "拼接瓦片为整页长图",
+      "底部标注出处栏",
+      "回读校验并交付"
+    ],
+    scripts: [
+      { label: "拼接截图瓦片", cmd: 'python .\\paper-capture-annotate\\scripts\\stitch_captures.py .\\out\\paper_full.png .\\out\\raw\\tile-0.png .\\out\\raw\\tile-1.png' },
+      { label: "追加底部出处栏", cmd: 'python .\\paper-capture-annotate\\scripts\\annotate_source.py --image .\\out\\paper_full.png --out .\\out\\paper_full_src.png --source "作者A, 作者B. 标题. 期刊, 2025, 12(3): 100-110." --doi "10.xxxx/xxxx" --url "https://..." --date "2026-12-07"' }
+    ],
+    notes: [
+      "遇到登录墙 / 验证码会请你接管浏览器，不自行绕过",
+      "出处信息只取已核验元数据，缺项留空不编造",
+      "超长页面按约 15000px 拆成多张，便于查看与标注"
+    ]
+  },
+  {
+    id: "paper-lookup-screenshot-cite",
+    cn: "论文定位、元素截图与规范引用",
+    cat: "截图引用",
+    color: "#8b5cf6",
+    icon: "❝",
+    tagline: "精准截取指定 Figure / Table / 章节，同时产出 GB/T 7714、APA、BibTeX 引用。",
+    functions: [
+      "DOI 精确解析 / 题目检索消歧，标题命中才继续，不截错论文",
+      "元素级截图：只截 Figure、Table 或指定章节，画面干净无杂物",
+      "底部叠加半透明出处条，不遮挡正文",
+      "一键生成规范引用：GB/T 7714、APA 7th，可选 BibTeX",
+      "严格开放获取优先，付费墙不绕过、不碰盗版站点"
+    ],
+    triggers: ["找论文并截图", "截取 Figure/Table", "截屏论文并给出引用", "引用格式"],
+    sample: "把这篇论文的 Figure 2 截下来，底部标出处，再给我 GB/T 7714 和 APA 两种引用",
+    input: ["论文题目或 DOI", "目标位置：Figure 2 / Table 1 / 第 5 页 / 讨论章节"],
+    output: ["Vaswani_2017_Figure1_Attention.png", "citation.md（含多格式引用与可选项 BibTeX）"],
+    workflow: [
+      "解析并规范化输入（DOI 精确解析 / 题目消歧）",
+      "抓取并核验元数据（标题、作者、期刊、年份、卷期页、DOI、OA 状态）",
+      "定位合法在线阅读页",
+      "浏览器打开并滚动到目标图 / 表 / 章节",
+      "元素级截图并按「作者_年份_图号_短标题」命名",
+      "叠加半透明出处条 + 生成引用文件",
+      "校验并交付"
+    ],
+    scripts: [
+      { label: "生成多格式引用文件", cmd: 'python .\\paper-lookup-screenshot-cite\\scripts\\generate_citation.py --authors "Vaswani A, Shazeer N, et al." --title "Attention is all you need" --journal "NeurIPS" --year 2017 --doi "10.xxxx/xxxx" --url "https://..." --accessed "2026-12-07" --with-bibtex --out .\\citation.md' },
+      { label: "叠加半透明出处条", cmd: 'python .\\paper-lookup-screenshot-cite\\scripts\\annotate_source.py --image .\\fig.png --out .\\fig_src.png --source "..." --doi "..." --url "..." --date "2026-12-07"' }
+    ],
+    notes: [
+      "多条候选命中时先让你确认，不确认不截图",
+      "元数据缺失字段留空，不编造",
+      "截图命名：第一作者姓_年份_图号或页码_短标题.png"
+    ]
+  },
+  {
+    id: "pdf-image-extractor",
+    cn: "PDF 图表批量提取",
+    cat: "素材拆解",
+    color: "#14b8a6",
+    icon: "▤",
+    tagline: "把论文 PDF 里的 Figure / Scheme / Table 成批拆出来，并自动分类。",
+    functions: [
+      "嵌入图片提取：矢量图、位图原样导出",
+      "整页转图：可设 DPI，适合复杂排版表格与公式",
+      "自动分类到 figures / schemes / tables / other",
+      "图注索引：识别 Figure / Table / Scheme 标题生成索引文件"
+    ],
+    triggers: ["提取图片", "PDF 图片", "论文图片", "提取图表", "Figure 提取"],
+    sample: "把这批 PDF 里的图全提出来，按 Figure/Scheme/Table 分好类，再附上图注",
+    input: ["单个 PDF 文件", "整个论文文件夹（批量）"],
+    output: [
+      "extracted_images/paper1/figures/page1_img1.png",
+      "extracted_images/paper1/schemes/…",
+      "extracted_images/paper1/captions.txt"
+    ],
+    workflow: [
+      "扫描输入 PDF（单文件或目录）",
+      "按模式提取嵌入图 / 渲染整页",
+      "按尺寸阈值过滤小图标与装饰元素",
+      "按图表类型分类归档",
+      "生成图注索引"
+    ],
+    scripts: [
+      { label: "批量提取 + 分类 + 图注", cmd: 'python .\\pdf-image-extractor\\scripts\\extract_images.py --input .\\papers\\ --output .\\extracted_images --mode both --classify --captions' },
+      { label: "整页转图（高清）", cmd: 'python .\\pdf-image-extractor\\scripts\\extract_images.py --input .\\paper.pdf --output .\\pages --mode fullpage' }
+    ],
+    notes: [
+      "嵌入图提取推荐 PyMuPDF(fitz)，缺依赖时退化为整页渲染",
+      "默认过滤小于 100px 的图标，可用 --min-size 调整"
+    ]
+  },
+  {
+    id: "doubao-academic-researcher",
+    cn: "方向调研与证据支撑",
+    cat: "文献调研",
+    color: "#6366f1",
+    icon: "◎",
+    tagline: "题目还没定？先把一个方向的研究脉络、争议和空白摸清楚。",
+    functions: [
+      "系统检索 + 引用真实性核验，DOI 能解析但标题对不上直接拦",
+      "证据分级：「研究设计层级 × 学科内适配度」双轴定级",
+      "主题聚类与交叉综合，不做逐篇罗列式摘要",
+      "识别争议、矛盾结论与尚待填补的空白",
+      "输出结论先行的结构化调研，附一段综述正文格式示例"
+    ],
+    triggers: ["调研某方向", "梳理研究现状", "related work", "最新进展", "热点前沿", "选题依据"],
+    sample: "帮我摸一下熔盐电解 CO₂ 还原这个方向近五年的进展、主要争议和还没解决的空白",
+    input: ["研究方向或关键词", "可选：时间范围、期刊层次、必须覆盖的团队"],
+    output: ["核心结论", "按维度的进展分析", "争议与空白清单", "可研究方向建议", "经核验的参考文献"],
+    workflow: [
+      "界定范围，构造检索式",
+      "多源检索并逐条核验引用",
+      "证据分级与主题聚类",
+      "交叉综合、识别争议与空白",
+      "过 6 维质量门禁后产出结构化结论"
+    ],
+    scripts: [],
+    notes: [
+      "只做调研与证据支撑，不写成品论文、不代写你论文里的文献综述章节",
+      "数字与方法细节必须可追溯，只有摘要就停在摘要层",
+      "质量门禁不过必须回退，不带病出稿"
+    ]
+  },
+  {
+    id: "doubao-academic-evaluator",
+    cn: "想法评估与投稿前审稿",
+    cat: "科研评估",
+    color: "#ef4444",
+    icon: "⚖",
+    tagline: "审稿人视角的「只看不改」诊断：想法值不值得做，稿子能不能投。",
+    functions: [
+      "想法评估：新颖性核查、可行性判断、值不值得投入几个月",
+      "投稿前审稿：硬伤分级，判断能不能投、还差多少",
+      "给出可执行的修改方向，但不替你动笔",
+      "结论与问题一致：指出致命伤就不会同时说「整体可以投」"
+    ],
+    triggers: ["帮我看看这个想法", "值不值得做", "投稿前审一遍", "能不能投"],
+    sample: "投稿前帮我按审稿人视角过一遍这篇稿子，指出硬伤，判断能不能投",
+    input: ["研究想法（含机制、初步数据）", "或已完成的论文草稿"],
+    output: ["诊断结论（评分 / 风险点）", "硬伤清单与优先级", "可执行的修改方向"],
+    workflow: [
+      "先判断是评想法还是审成稿",
+      "按对应子流程逐项检查（新颖性 / 可行性 / 逻辑 / 证据）",
+      "每条判断指到具体机制或原文位置",
+      "给出结论、优先级与下一步"
+    ],
+    scripts: [],
+    notes: [
+      "只看不改：不写正文、不画图、不做润色",
+      "没有的数据绝不编造，未验证的想法最多说到「值得一试」",
+      "跨学科证据标准不同，拿不准会先问领域"
+    ]
+  }
+];
+
+/* =========================================================
+   状态与工具函数
+   ========================================================= */
+const state = { q: "", cat: "全部", view: "table", sort: "default" };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("on"), 1600);
+}
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("已复制到剪贴板");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("已复制到剪贴板"); }
+    catch (err) { toast("复制失败，请手动选中"); }
+    document.body.removeChild(ta);
+  }
+}
+
+/* =========================================================
+   筛选 / 排序
+   ========================================================= */
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  let list = SKILLS.filter(s => {
+    if (state.cat !== "全部" && s.cat !== state.cat) return false;
+    if (!q) return true;
+    const hay = [s.id, s.cn, s.cat, s.tagline, ...s.functions, ...s.triggers, ...s.output].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  if (state.sort === "name") list = [...list].sort((a, b) => a.id.localeCompare(b.id));
+  if (state.sort === "cat") list = [...list].sort((a, b) => a.cat.localeCompare(b.cat, "zh"));
+  return list;
+}
+
+/* =========================================================
+   渲染
+   ========================================================= */
+function renderChips() {
+  const cats = ["全部", ...new Set(SKILLS.map(s => s.cat))];
+  $("#chips").innerHTML = cats.map(c => {
+    const color = c === "全部" ? "#4f46e5" : (SKILLS.find(s => s.cat === c) || {}).color || "#4f46e5";
+    return `<button class="chip${state.cat === c ? " on" : ""}" data-cat="${esc(c)}" style="--dot:${color}">
+      <span class="dot" style="background:${state.cat === c ? "#fff" : color}"></span><span>${esc(c)}</span>
+    </button>`;
+  }).join("");
+}
+
+function renderTable(list) {
+  const tb = $("#tbody");
+  tb.innerHTML = list.map(s => `
+    <tr data-id="${s.id}">
+      <td>
+        <div class="skill-cell">
+          <div class="icon" style="background:${s.color}">${s.icon}</div>
+          <div style="min-width:0">
+            <span class="skill-name">${esc(s.id)}</span>
+            <span class="skill-cn">${esc(s.cn)}</span>
+          </div>
+        </div>
+      </td>
+      <td><span class="badge" style="background:${s.color}1a;color:${s.color}"><span class="dot"></span><span>${esc(s.cat)}</span></span></td>
+      <td><span class="func">${esc(s.tagline)}</span></td>
+      <td><div class="tags">${s.triggers.slice(0, 3).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${s.triggers.length > 3 ? `<span class="tag">+${s.triggers.length - 3}</span>` : ""}</div></td>
+      <td><span class="out" title="${esc(s.output[0] || "")}">${esc(s.output[0] || "—")}</span></td>
+      <td>
+        <div class="row-actions">
+          <button class="btn" data-act="sample" data-id="${s.id}">复制话术</button>
+          <button class="btn primary" data-act="open" data-id="${s.id}">详情</button>
+        </div>
+      </td>
+    </tr>`).join("");
+}
+
+function renderCards(list) {
+  const box = $("#view-cards");
+  box.innerHTML = list.map(s => `
+    <article class="card" data-id="${s.id}" style="--c:${s.color}">
+      <div class="card-top">
+        <div class="icon" style="background:${s.color}">${s.icon}</div>
+        <span class="name">${esc(s.id)}</span>
+      </div>
+      <h3>${esc(s.cn)}</h3>
+      <p class="tl">${esc(s.tagline)}</p>
+      <ul>${s.functions.slice(0, 3).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      <div class="card-foot">
+        <span class="badge" style="background:${s.color}1a;color:${s.color}"><span class="dot"></span><span>${esc(s.cat)}</span></span>
+        <button class="btn primary" data-act="open" data-id="${s.id}">查看详情</button>
+      </div>
+    </article>`).join("");
+}
+
+function render() {
+  const list = filtered();
+  $("#count").textContent = list.length;
+  const empty = $("#empty");
+  if (state.view === "table") {
+    $("#view-table").hidden = false;
+    $("#view-cards").hidden = true;
+    renderTable(list);
+    empty.hidden = list.length !== 0;
+  } else {
+    $("#view-table").hidden = true;
+    $("#view-cards").hidden = false;
+    renderCards(list);
+    if (!list.length) $("#view-cards").innerHTML = `<div class="empty">没有匹配的技能，换个关键词试试。</div>`;
+  }
+  renderChips();
+}
+
+/* =========================================================
+   详情抽屉
+   ========================================================= */
+function openDrawer(id) {
+  const s = SKILLS.find(x => x.id === id);
+  if (!s) return;
+  $("#drIcon").textContent = s.icon;
+  $("#drIcon").style.background = s.color;
+  $("#drName").textContent = s.cn;
+  $("#drPath").textContent = s.id + "  ·  " + s.cat;
+
+  const sec = [];
+  sec.push(`
+    <div class="block">
+      <h4>一句话定位</h4>
+      <p>${esc(s.tagline)}</p>
+    </div>`);
+
+  sec.push(`
+    <div class="block">
+      <h4>能力清单</h4>
+      <ul>${s.functions.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    </div>`);
+
+  sec.push(`
+    <div class="block">
+      <h4>触发方式</h4>
+      <div class="chiprow" style="margin-bottom:10px">${s.triggers.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="quote"><span>${esc(s.sample)}</span><button data-copy="${esc(s.sample)}">复制</button></div>
+    </div>`);
+
+  sec.push(`
+    <div class="block">
+      <h4>输入 / 产出</h4>
+      <dl class="kv">
+        <dt>输入</dt><dd>${s.input.map(esc).join("；")}</dd>
+        <dt>产出</dt><dd>${s.output.map(esc).join("<br>")}</dd>
+      </dl>
+    </div>`);
+
+  sec.push(`
+    <div class="block">
+      <h4>执行流程</h4>
+      <ol>${s.workflow.map(w => `<li>${esc(w)}</li>`).join("")}</ol>
+    </div>`);
+
+  if (s.scripts.length) {
+    sec.push(`
+      <div class="block">
+        <h4>脚本与命令</h4>
+        ${s.scripts.map(sc => `
+          <div class="cmd">
+            <div style="flex:1;min-width:0">
+              <div style="font-size:11.5px;color:#8b90a5;margin-bottom:3px">${esc(sc.label)}</div>
+              <code>${esc(sc.cmd)}</code>
+            </div>
+            <button data-copy="${esc(sc.cmd)}">复制</button>
+          </div>`).join("")}
+      </div>`);
+  }
+
+  sec.push(`
+    <div class="block">
+      <h4>边界与注意</h4>
+      <ul>${s.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
+    </div>`);
+
+  sec.push(`
+    <div class="block">
+      <h4>本地文件</h4>
+      <div class="pathbox">
+        <code>./${esc(s.id)}/SKILL.md</code>
+        <button data-copy="C:\\Users\\啦啦啦\\Desktop\\skill\\${esc(s.id)}">复制路径</button>
+      </div>
+      <p style="margin-top:8px"><a class="link" href="./${esc(s.id)}/SKILL.md" target="_blank" rel="noopener">打开 SKILL.md 全文 →</a></p>
+    </div>`);
+
+  $("#drBody").innerHTML = sec.join("");
+  $("#drBody").scrollTop = 0;
+  $("#drawer").classList.add("on");
+  $("#drawer").setAttribute("aria-hidden", "false");
+  $("#overlay").classList.add("on");
+}
+
+function closeDrawer() {
+  $("#drawer").classList.remove("on");
+  $("#drawer").setAttribute("aria-hidden", "true");
+  $("#overlay").classList.remove("on");
+}
+
+/* =========================================================
+   事件绑定
+   ========================================================= */
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (chip) { state.cat = chip.dataset.cat; render(); return; }
+
+  const segBtn = e.target.closest("#seg button");
+  if (segBtn) {
+    state.view = segBtn.dataset.view;
+    document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b === segBtn));
+    render();
+    return;
+  }
+
+  const cp = e.target.closest("[data-copy]");
+  if (cp) {
+    e.stopPropagation();
+    const raw = cp.dataset.copy;
+    const target = document.getElementById(raw);   // 指向代码块时复制其纯文本
+    copyText(target ? target.textContent : raw);
+    return;
+  }
+
+  const act = e.target.closest("[data-act]");
+  if (act) {
+    e.stopPropagation();
+    const s = SKILLS.find(x => x.id === act.dataset.id);
+    if (!s) return;
+    if (act.dataset.act === "open") openDrawer(s.id);
+    if (act.dataset.act === "sample") copyText(s.sample);
+    return;
+  }
+
+  const row = e.target.closest("tr[data-id]");
+  if (row) { openDrawer(row.dataset.id); return; }
+
+  const card = e.target.closest(".card[data-id]");
+  if (card) { openDrawer(card.dataset.id); return; }
+
+  if (e.target.id === "overlay" || e.target.id === "drClose") closeDrawer();
+});
+
+$("#q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+$("#sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeDrawer();
+  if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
+});
+
+/* 初始渲染 */
+render();
+</script>
+</body>
+</html>
